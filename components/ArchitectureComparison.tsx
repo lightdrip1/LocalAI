@@ -233,13 +233,13 @@ const ArchitectureComparison: React.FC = () => {
           </div>
 
           {/* VPS Visual Container */}
-          <div className="relative bg-white border-4 border-black h-80 shadow-[8px_8px_0px_black] p-6 overflow-hidden">
+          <div className="relative bg-white border-4 border-black md:h-80 shadow-[8px_8px_0px_black] p-6 overflow-hidden">
             
             {/* Components Wrapper */}
             <div className="relative w-full max-w-[600px] mx-auto h-full">
-               <div className="relative z-10 flex justify-between items-center h-full w-full">
+               <div className="relative z-10 flex flex-col md:flex-row justify-between items-center h-full w-full gap-8 md:gap-4">
                   {/* User Side */}
-                  <div className="flex flex-col items-center gap-2 shrink-0">
+                  <div className="flex flex-col items-center gap-2">
                      <div className="w-16 h-16 bg-white border-4 border-black flex items-center justify-center shadow-[4px_4px_0px_black]">
                         <Smartphone size={32} />
                      </div>
@@ -247,8 +247,8 @@ const ArchitectureComparison: React.FC = () => {
                   </div>
 
                   {/* Encrypted Tunnel */}
-                  <div className="flex-grow h-12 mx-4 relative flex items-center justify-center">
-                     <div className="absolute inset-x-0 h-4 bg-slate-100 border-y-2 border-black border-dashed z-0"></div>
+                  <div className="flex-grow-0 md:flex-grow h-auto md:h-12 w-full md:w-auto my-4 md:my-0 mx-0 md:mx-4 relative flex items-center justify-center">
+                     <div className="absolute inset-x-0 md:inset-x-0 md:h-4 h-full w-4 md:w-auto top-0 md:top-auto left-1/2 md:left-0 -translate-x-1/2 md:translate-x-0 bg-slate-100 border-y-2 md:border-y-2 md:border-x-0 border-x-2 border-black border-dashed z-0"></div>
                      <div className="z-10 bg-white border-2 border-black px-2 py-1 flex items-center gap-1">
                         <Lock size={12} className="text-blue-600" />
                         <span className="text-[10px] font-black uppercase">SSH / VPN Tunnel</span>
@@ -256,7 +256,7 @@ const ArchitectureComparison: React.FC = () => {
                   </div>
 
                   {/* VPS Side */}
-                  <div className="relative p-4 border-4 border-black bg-slate-50 shadow-[4px_4px_0px_black] shrink-0 w-48 h-56 flex flex-col items-center justify-center gap-3">
+                  <div className="relative p-4 border-4 border-black bg-slate-50 shadow-[4px_4px_0px_black] w-full md:w-48 h-auto md:h-56 flex flex-col items-center justify-center gap-3">
                      <div className="absolute -top-3 -right-3 bg-blue-600 text-white text-[10px] font-bold px-2 py-0.5 transform rotate-3">
                         ROOT ACCESS
                      </div>
@@ -286,20 +286,45 @@ const ArchitectureComparison: React.FC = () => {
                </div>
 
                {/* Animation Layer */}
-               <svg className="absolute inset-0 w-full h-full pointer-events-none z-20" viewBox="0 0 600 320" preserveAspectRatio="none" style={{ overflow: 'visible' }}>
-                  {/* Path: User (Right Edge: 64) -> VPS (Left Edge: ~408) */}
-                  <path d="M64 160 L 408 160" fill="none" stroke="transparent" />
+               <svg className="absolute inset-0 w-full h-full pointer-events-none z-20" viewBox="0 0 600 320" preserveAspectRatio="xMidYMid meet" style={{ overflow: 'visible' }}>
+                  {/* DESKTOP Path: User (Right Edge: 64) -> VPS (Left Edge: ~408) */}
+                  <path d="M64 160 L 408 160" fill="none" stroke="transparent" className="hidden md:block" />
                   
+                  {/* MOBILE Path: User (Bottom Edge) -> VPS (Top Edge) */}
+                  {/* This requires a completely different coordinate system. Let's approximate.
+                      Assuming a taller container on mobile, we'll animate vertically.
+                      The viewBox is still 600x320, but we'll use different coordinates.
+                      User is at top, VPS at bottom. Let's say User Y is ~80, VPS Y is ~240. X is centered ~300.
+                  */}
+                  <path d="M300 80 L 300 240" fill="none" stroke="transparent" className="block md:hidden" />
+
                   {/* User Data (Yellow) -> Travels to VPS */}
-                  <circle r="6" fill="#fbbf24" stroke="black" strokeWidth="2">
-                    <animateMotion dur="3s" repeatCount="indefinite" path="M64 160 L 408 160" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="linear" />
-                  </circle>
+                  <g className="hidden md:block">
+                    <circle r="6" fill="#fbbf24" stroke="black" strokeWidth="2">
+                      <animateMotion dur="3s" repeatCount="indefinite" path="M64 160 L 408 160" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="linear" />
+                    </circle>
+                  </g>
+                  <g className="block md:hidden">
+                    <circle r="6" fill="#fbbf24" stroke="black" strokeWidth="2">
+                      <animateMotion dur="3s" repeatCount="indefinite" path="M300 80 L 300 240" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="linear" />
+                    </circle>
+                  </g>
 
                   {/* Processing in VPS (Green Pulse) - Simulating OpenClaw Agent Activity */}
-                  <circle cx="480" cy="110" r="4" fill="#4ade80" opacity="0">
-                     <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.5;1" dur="1s" begin="1.2s" repeatCount="indefinite" />
-                     <animate attributeName="r" values="4;16;4" keyTimes="0;0.5;1" dur="1s" begin="1.2s" repeatCount="indefinite" />
-                  </circle>
+                  {/* Desktop Pulse */}
+                  <g className="hidden md:block">
+                    <circle cx="480" cy="110" r="4" fill="#4ade80" opacity="0">
+                       <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.5;1" dur="1s" begin="1.2s" repeatCount="indefinite" />
+                       <animate attributeName="r" values="4;16;4" keyTimes="0;0.5;1" dur="1s" begin="1.2s" repeatCount="indefinite" />
+                    </circle>
+                  </g>
+                   {/* Mobile Pulse - needs new coordinates */}
+                  <g className="block md:hidden">
+                    <circle cx="300" cy="280" r="4" fill="#4ade80" opacity="0">
+                       <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.5;1" dur="1s" begin="1.2s" repeatCount="indefinite" />
+                       <animate attributeName="r" values="4;16;4" keyTimes="0;0.5;1" dur="1s" begin="1.2s" repeatCount="indefinite" />
+                    </circle>
+                  </g>
                </svg>
             </div>
           </div>

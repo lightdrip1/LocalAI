@@ -1,0 +1,2 @@
+
+const LOG_LEVELS = {\n  INFO: 'INFO',\n  WARN: 'WARN',\n  ERROR: 'ERROR',\n};\n\nconst log = (level: string, message: string, context: any = '') => {\n  const timestamp = new Date().toISOString();\n  console.log(`[${timestamp}] [${level}] ${message}`, context);\n};\n\nexport const logger = {\n  info: (message: string, context?: any) => log(LOG_LEVELS.INFO, message, context),\n  warn: (message: string, context?: any) => log(LOG_LEVELS.WARN, message, context),\n  error: (message: string, context?: any) => log(LOG_LEVELS.ERROR, message, context),\n};\n

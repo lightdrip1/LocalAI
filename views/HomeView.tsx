@@ -4,7 +4,7 @@ import { ProductItem } from '../types';
 import SlantButton from '../components/Button';
 import BrutalCard from '../components/BrutalCard';
 import SectionHeading from '../components/SectionHeading';
-import ModelSlideshow from '../components/ModelSlideshow';
+import ImageCarousel from '../components/ImageCarousel';
 import { PRODUCT_LIST } from '../constants';
 
 interface HomeViewProps {
@@ -40,7 +40,7 @@ const HomeView: React.FC<HomeViewProps> = ({ setPage, onAddToCart, onViewItem })
              <div className="relative w-80 h-80 md:w-[500px] md:h-[500px] animate-bounce-slow">
                 <div className="absolute inset-0 bg-white border-4 border-black shadow-[15px_15px_0px_0px_rgba(0,0,0,1)] transform rotate-3"></div>
                 <div className="absolute inset-4 flex items-center justify-center bg-white border-2 border-black overflow-hidden group shadow-inner">
-                   <ModelSlideshow />
+                   <ImageCarousel />
                    <div className="absolute bottom-4 left-4 right-4 bg-black text-white p-2 text-center font-black italic tracking-tighter uppercase text-xs z-20">
                       SOVEREIGN LLM SUPPORT
                    </div>
